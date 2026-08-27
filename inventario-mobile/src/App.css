@@ -1,113 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 :root {
-  --color-bg: #dbecfd;
-  --color-surface: #ffeaea;
-  --color-header: #0f172a;
-  --color-primary: #2563eb;
+  /* Paleta Institucional (Fusión con el sistema de oficina) */
+  --color-bg: #cad2e1; /* Blanco hueso impecable de fondo */
+  --color-surface: #d7e5ee; /* Tarjetas blancas puras para contraste */
+  --color-header: #0f172a; /* Azul noche institucional */
+  --color-primary: #2563eb; /* Azul corporativo */
   --color-primary-dark: #1d4ed8;
-  --color-success: #16a34a;
-  --color-success-dark: #15803d;
-  --color-danger: #dc2626;
-  --color-warning: #d97706;
-  --color-info: #0284c7;
-  --color-text: #0f172a;
+  --color-success: #10b981; /* Verde moderno */
+  --color-danger: #ef4444; /* Rojo alerta */
+  --color-warning: #f59e0b; /* Naranja advertencia */
+  --color-text: #1e293b; /* Gris oscuro para texto (mejor que negro puro) */
   --color-text-secondary: #64748b;
-  --color-border: #b6d1f5;
+  --color-border: #e2e8f0;
+
+  /* Geometría y Sombras */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.04); /* Sombra sutil tipo oficina */
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
-
+/* --- CORRECCIÓN CRÍTICA DE RESPONSIVE --- */
+html,
 body {
   margin: 0;
-  background: var(--color-bg);
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden; /* Evita el desplazamiento horizontal indeseado */
+  background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app {
-  max-width: 600px;
+  width: 100%;
+  max-width: 800px; /* Límite profesional en desktop */
   margin: 0 auto;
   min-height: 100vh;
-  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
-  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  /* Safe areas para iPhone (notch y barra inferior) */
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px
+    calc(24px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
 }
 
-/* --- Header --- */
-.header {
-  background: linear-gradient(135deg, var(--color-header), #1e293b);
+/* --- Encabezado Institucional --- */
+.institutional-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 16px calc(16px + env(safe-area-inset-top, 0px)) 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -16px -16px 16px -16px; /* Compensa el padding del .app */
+  box-shadow: var(--shadow-sm);
+}
+
+.institutional-logo {
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: white;
-  padding: 18px 18px 16px;
-  border-radius: var(--radius-lg);
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-md);
-}
-
-.header-title {
-  margin: 0;
-  font-size: 1.15rem;
   font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
 }
 
-.header-subtitle {
-  margin: 6px 0 12px;
-  font-size: 0.85rem;
-  color: #cbd5e1;
+.institutional-title h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-header);
+  line-height: 1.2;
 }
 
-.header-subtitle strong {
-  color: white;
-}
-
-.sync-message {
+.institutional-title p {
+  margin: 2px 0 0;
   font-size: 0.8rem;
-  margin-top: 8px;
-  color: #86efac;
+  color: var(--color-text-secondary);
+  font-weight: 500;
 }
 
-/* --- Cards --- */
+/* --- Cards (Estilo Oficina) --- */
 .card {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
-  padding: 16px;
-  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
   margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .card-header-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   gap: 10px;
+  flex-wrap: wrap; /* Previene desborde en celulares angostos */
 }
 
 .section-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  color: var(--color-header);
 }
 
-/* --- Buttons --- */
+/* --- Botones --- */
 .btn {
   border: none;
   border-radius: var(--radius-sm);
-  padding: 10px 14px;
+  padding: 10px 16px;
   font-weight: 600;
   font-size: 0.9rem;
+  font-family: var(--font-sans);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 0.05s ease, opacity 0.15s ease, background-color 0.15s ease;
+  transition: all 0.15s ease;
   color: white;
   white-space: nowrap;
 }
@@ -115,7 +139,7 @@ body {
   transform: scale(0.97);
 }
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
@@ -123,39 +147,64 @@ body {
   width: 100%;
 }
 
-.btn-success { background: var(--color-success); }
-.btn-primary { background: var(--color-primary); }
-.btn-danger { background: var(--color-danger); }
-.btn-warning { background: var(--color-warning); }
-.btn-info { background: var(--color-info); }
-.btn-muted { background: #475569; }
+.btn-success {
+  background: var(--color-success);
+}
+.btn-success:hover {
+  background: #059669;
+}
+.btn-primary {
+  background: var(--color-primary);
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+.btn-danger {
+  background: var(--color-danger);
+}
+.btn-danger:hover {
+  background: #dc2626;
+}
+.btn-warning {
+  background: var(--color-warning);
+  color: #fff;
+}
+.btn-info {
+  background: var(--color-primary);
+}
 .btn-ghost {
   background: transparent;
   color: var(--color-text-secondary);
   border: 1px solid var(--color-border);
 }
+.btn-ghost:hover {
+  background: var(--color-bg);
+}
 
 /* --- Inputs --- */
 .input {
   flex: 1;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   font-size: 0.95rem;
-  font-family: inherit;
-  background: var(--color-surface);
+  font-family: var(--font-sans);
+  background: var(--color-bg);
   color: var(--color-text);
-  min-width: 0;
+  min-width: 0; /* Crítico para evitar desborde en flex */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .input:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .input-row {
   display: flex;
-  gap: 8px;
+  gap: 10px;
+  width: 100%;
 }
 
 .label {
@@ -164,180 +213,223 @@ body {
   font-weight: 600;
   color: var(--color-text-secondary);
   margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 /* --- Scanner --- */
 .scanner-frame {
-  border: 2px dashed var(--color-success);
+  border: 2px dashed var(--color-primary);
   border-radius: var(--radius-md);
-  padding: 10px;
+  padding: 8px;
   margin-bottom: 16px;
-  background: #f0fdf4;
+  background: #eff6ff;
 }
 
-/* --- Feedback (último escaneo) --- */
+/* --- Feedback --- */
 .feedback-box {
-  padding: 12px;
-  border-radius: var(--radius-sm);
-  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
   border-left: 4px solid transparent;
 }
-.feedback-box.ok { background: #f0fdf4; border-left-color: var(--color-success); }
-.feedback-box.error { background: #fef2f2; border-left-color: var(--color-danger); }
-.feedback-box.warning { background: #fffbeb; border-left-color: var(--color-warning); }
+.feedback-box.ok {
+  background: #ecfdf5;
+  border-left-color: var(--color-success);
+}
+.feedback-box.error {
+  background: #fef2f2;
+  border-left-color: var(--color-danger);
+}
 
-.feedback-title { font-size: 0.85rem; font-weight: 700; }
-.feedback-title.ok { color: #166534; }
-.feedback-title.error { color: #991b1b; }
-.feedback-title.warning { color: #92400e; }
+.feedback-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+.feedback-title.ok {
+  color: #065f46;
+}
+.feedback-title.error {
+  color: #991b1b;
+}
 
-.feedback-item { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
-.feedback-meta { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 2px; }
+.feedback-item {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.feedback-meta {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
 
-/* --- Panel de alta manual (bien no registrado) --- */
+/* --- Panel Manual --- */
 .add-manual-panel {
   background: #fffbeb;
   border: 1px solid #fde68a;
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 14px;
   margin-bottom: 16px;
 }
-
 .add-manual-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
-/* --- Listado de items --- */
+/* --- Listas --- */
 .item-list {
-  max-height: 260px;
+  max-height: 300px;
   overflow-y: auto;
-  margin-top: 4px;
+  margin-top: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
 }
 .item-row {
-  padding: 10px 4px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--color-border);
   font-size: 0.88rem;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  background: var(--color-surface);
 }
-.item-row:last-child { border-bottom: none; }
-.item-main { font-weight: 700; }
-.item-meta { font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 2px; }
+.item-row:last-child {
+  border-bottom: none;
+}
+.item-main {
+  font-weight: 600;
+  color: var(--color-header);
+}
+.item-meta {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: 3px;
+}
 
 .badge {
   font-size: 0.65rem;
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
+  padding: 3px 8px;
+  border-radius: 99px;
   white-space: nowrap;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   flex-shrink: 0;
 }
-.badge-manual { background: #fef3c7; color: #92400e; }
+.badge-manual {
+  background: #fef3c7;
+  color: #92400e;
+}
 
-/* --- Listado de relevamientos --- */
+/* --- Relevamientos --- */
 .rel-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 4px;
+  gap: 12px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap; /* Previene desborde */
 }
-.rel-row:last-child { border-bottom: none; }
-.rel-checkbox { width: 18px; height: 18px; accent-color: var(--color-primary); flex-shrink: 0; }
-.rel-title { font-size: 0.9rem; font-weight: 700; }
-.rel-meta { font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 2px; }
-
-/* --- Responsive: tablets en adelante (~641px) --- */
-@media (min-width: 641px) {
-  .app {
-    max-width: 720px;
-  }
-  .header-title {
-    font-size: 1.3rem;
-  }
+.rel-row:last-child {
+  border-bottom: none;
 }
-
-/* --- Responsive: tablet horizontal / desktop chico (>=900px) ---
-   El panel de "Iniciar" + "Guardados" pasa a dos columnas, y dentro del
-   relevamiento activo los controles de escaneo quedan a la izquierda con
-   la lista de ítems a la derecha, para verla mientras se sigue escaneando. */
-@media (min-width: 900px) {
-  .view-inicio {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    align-items: start;
-    gap: 16px;
-  }
-  .view-inicio .card {
-    margin-bottom: 0;
-  }
-
-  .rel-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    align-items: start;
-  }
-  .rel-controls .item-list,
-  .rel-items-panel .item-list {
-    max-height: 420px;
-  }
+.rel-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+  cursor: pointer;
 }
-
-/* --- Responsive: escritorio (>=1200px) ---
-   Uso secundario: solo evita que el contenido quede perdido en el centro
-   de una pantalla grande, sin rediseñar la app para desktop. */
-@media (min-width: 1200px) {
-  .app {
-    max-width: 1080px;
-  }
+.rel-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-header);
+}
+.rel-meta {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
 }
 
 .empty-state {
   color: var(--color-text-secondary);
   font-size: 0.9rem;
   text-align: center;
-  padding: 12px 0;
+  padding: 24px 0;
+  font-style: italic;
 }
 
-/* --- Responsive: celulares angostos (~360px o menos) --- */
+/* --- Responsive: Celulares angostos --- */
 @media (max-width: 380px) {
   .app {
-    padding: 12px 12px calc(20px + env(safe-area-inset-bottom, 0px));
-    padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  }
-  .header {
-    padding: 14px 14px 12px;
-  }
-  .header-title {
-    font-size: 1.05rem;
-  }
-  .card {
     padding: 12px;
   }
+  .institutional-header {
+    margin: -12px -12px 12px -12px;
+    padding: 12px;
+  }
+  .card {
+    padding: 14px;
+  }
   .btn {
-    padding: 9px 10px;
+    padding: 10px 12px;
     font-size: 0.85rem;
   }
-  /* Título + botón de acción: si no entran en una línea, pasan a apilarse */
   .card-header-row {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
   }
   .card-header-row .btn {
-    margin-left: auto;
+    width: 100%;
+    margin-top: 8px;
   }
-  /* Fila de relevamiento: si el título es largo, el botón "Reabrir" baja de línea
-     en vez de comprimir el texto hasta hacerlo ilegible */
-  .rel-row {
-    flex-wrap: wrap;
+}
+
+/* --- Responsive: Tablet / Desktop --- */
+@media (min-width: 768px) {
+  .view-inicio {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+    align-items: start;
   }
-  .rel-row .btn {
-    margin-left: auto;
+  .rel-body {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   BLOQUE DE IMPRESIÓN (Heredado de tu sistema de oficina)
+   ========================================================================== */
+@media print {
+  .no-print,
+  button,
+  .btn,
+  .scanner-frame,
+  .add-manual-panel {
+    display: none !important;
+  }
+  body,
+  .app,
+  .card,
+  .item-list,
+  .item-row {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+  .institutional-header {
+    background: #fff !important;
+    border-bottom: 2px solid #000 !important;
   }
 }
