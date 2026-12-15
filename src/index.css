@@ -611,3 +611,7 @@ button,
   gap: 8px;
   margin-top: 6px;
 }
+
+.scanner-video.is-hidden {
+  display: none;
+}
