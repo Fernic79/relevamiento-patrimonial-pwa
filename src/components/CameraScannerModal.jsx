@@ -184,19 +184,19 @@ export default function CameraScannerModal({
         </div>
 
         <div className="scanner-viewport">
-          {cameraActive ? (
-            <video
-              ref={videoRef}
-              className="scanner-video"
-              playsInline
-              muted
-            />
-          ) : (
-            <div className="scanner-placeholder">
-              <p>{statusMsg}</p>
-            </div>
-          )}
-          {cameraActive && <div className="scanner-reticle" aria-hidden="true" />}
+        <video
+        ref={videoRef}
+        className={`scanner-video ${cameraActive ? '' : 'is-hidden'}`}
+        autoPlay
+        playsInline
+        muted
+        />
+        {!cameraActive && (
+        <div className="scanner-placeholder">
+        <p>{statusMsg}</p>
+        </div>
+        )}
+        {cameraActive && <div className="scanner-reticle" aria-hidden="true" />}
         </div>
 
         {cameraActive && (
