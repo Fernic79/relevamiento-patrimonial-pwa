@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Relevamiento Patrimonial</string>
+    <string name="title_activity_main">Relevamiento Patrimonial</string>
+    <string name="package_name">com.patrimonio.app</string>
+    <string name="custom_url_scheme">com.patrimonio.app</string>
+</resources>
