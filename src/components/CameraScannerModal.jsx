@@ -81,6 +81,13 @@ export default function CameraScannerModal({
       );
 
       controlsRef.current = controls;
+      if (videoRef.current) {
+        try {
+      await videoRef.current.play();
+      } catch {
+        // Safari puede requerir reproducción automática ya en curso
+      }
+      }
       setStatusMsg('Apuntá al código de barras o QR...');
 
       // Detectar si el track soporta linterna / torch
